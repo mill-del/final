@@ -1,5 +1,4 @@
 package com.example.exam.controller;
-
 import com.example.exam.dto.PostDto;
 import com.example.exam.service.PostService;
 import lombok.RequiredArgsConstructor;
