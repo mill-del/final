@@ -1,45 +1,47 @@
 package com.example.exam.service;
-
-import com.example.exam.dto.JournalistDto;
-import com.example.exam.entity.Journalist;
-import com.example.exam.mapper.JournalistMapper;
-import com.example.exam.repository.JournalistRepository;
+import com.example.exam.dto.PostDto;
+import com.example.exam.mapper.PostMapper;
+import com.example.exam.entity.Post;
+import com.example.exam.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class JournalistService {
-    private final JournalistMapper journalistMapper;
+
     private final JournalistRepository journalistRepository;
+    private final JournalistMapper journalistMapper;
 
     public List<JournalistDto> getAll() {
-        return journalistMapper.toDtoList(journalistRepository.findAll());
+        return journalistMapper.toDtoList(JournalistRepository.findAll());
     }
-
-
     public JournalistDto getById(Long id) {
-        return journalistMapper.toDto(journalistRepository.findById(id).orElse(null));
+        Journalist journalist = JournalistRepository.findById(id).orElse(null);
+        if (journalist == null) return null;
+        return journalistMapper.toDto(journalist);
     }
-
     public JournalistDto addJournalist(JournalistDto journalistDto) {
-        return journalistMapper.toDto(journalistRepository.save(journalistMapper.toEntity(journalistDto)));
+        Journalist journalist = journalistMapper.toEntity(journalistDto);
+        Journalist saved = journalistRepository.save(journalist);
+        return journalistMapper.toDto(saved);
     }
 
     public JournalistDto updateJournalist(Long id, JournalistDto journalistDto) {
-        Journalist dto = journalistMapper.toEntity(journalistDto);
-        Journalist ent = journalistRepository.findById(id).orElse(null);
-        ent.setFirstName(dto.getFirstName());
-        ent.setLastName(dto.getLastName());
-        return journalistMapper.toDto(journalistRepository.save(ent));
+        Journalist journalist = journalistRepository.findById(id).orElse(null);
+        if (journalist == null) return null;
+        Journalist update = journalistMapper.toEntity(journalistDto);
+        journalist.setTitle(update.getTitle());
+        journalist.setContent(update.getContent());
+        return journalistMapper.toDto(postRepository.save(post));
     }
 
-    public Boolean deleteJournalist(Long id) {
-        if (!journalistRepository.existsById(id)) {
-            return false;  // записи не существовало
-        }
+    public Boolean deletePost(Long id) {
         journalistRepository.deleteById(id);
-        return true;
+        Post post = journalistRepository.findById(id).orElse(null);
+        return post == null;
     }
 }
+
