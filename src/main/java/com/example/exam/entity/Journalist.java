@@ -1,4 +1,5 @@
 package com.example.exam.entity;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
