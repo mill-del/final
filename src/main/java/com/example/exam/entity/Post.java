@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 @Table(name = "posts")
 public class Post {
 
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
