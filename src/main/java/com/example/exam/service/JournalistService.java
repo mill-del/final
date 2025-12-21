@@ -1,7 +1,11 @@
 package com.example.exam.service;
+import com.example.exam.dto.JournalistDto;
 import com.example.exam.dto.PostDto;
+import com.example.exam.entity.Journalist;
+import com.example.exam.mapper.JournalistMapper;
 import com.example.exam.mapper.PostMapper;
 import com.example.exam.entity.Post;
+import com.example.exam.repository.JournalistRepository;
 import com.example.exam.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,10 +20,10 @@ public class JournalistService {
     private final JournalistMapper journalistMapper;
 
     public List<JournalistDto> getAll() {
-        return journalistMapper.toDtoList(JournalistRepository.findAll());
+        return journalistMapper.toDtoList(journalistRepository.findAll());
     }
     public JournalistDto getById(Long id) {
-        Journalist journalist = JournalistRepository.findById(id).orElse(null);
+        Journalist journalist = journalistRepository.findById(id).orElse(null);
         if (journalist == null) return null;
         return journalistMapper.toDto(journalist);
     }
@@ -33,15 +37,15 @@ public class JournalistService {
         Journalist journalist = journalistRepository.findById(id).orElse(null);
         if (journalist == null) return null;
         Journalist update = journalistMapper.toEntity(journalistDto);
-        journalist.setTitle(update.getTitle());
-        journalist.setContent(update.getContent());
-        return journalistMapper.toDto(postRepository.save(post));
+        journalist.setFirstName(update.getFirstName());
+        journalist.setLastName(update.getLastName());
+        return journalistMapper.toDto(journalistRepository.save(journalist));
     }
 
-    public Boolean deletePost(Long id) {
+    public Boolean deleteJournalist(Long id) {
         journalistRepository.deleteById(id);
-        Post post = journalistRepository.findById(id).orElse(null);
-        return post == null;
+        Journalist journalist = journalistRepository.findById(id).orElse(null);
+        return journalist == null;
     }
 }
 
