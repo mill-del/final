@@ -45,4 +45,16 @@ public class UserService implements UserDetailsService {
         model.setPermissions(List.of(userRole));
         return userRepository.save(model);
     }
+    public User registerAdmin(User model) {
+        if(userRepository.findByUsername(model.getUsername()) != null) {
+            throw new IllegalArgumentException("User already exists");
+        }
+        model.setPassword(passwordEncoder.encode(model.getPassword()));
+        Permission adminRole = permissionRepository.findByName("ROLE_ADMIN");
+        if(adminRole == null) {
+            throw new IllegalStateException("ROLE_ADMIN not found in DB");
+        }
+        model.setPermissions(List.of(adminRole));
+        return userRepository.save(model);
+    }
 }
