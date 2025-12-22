@@ -27,4 +27,9 @@ public class UserController {
     public ResponseEntity<?> getAll(){
         return new ResponseEntity<>(journalistService.getAll(), HttpStatus.OK);
     }
+    @PostMapping("/register-admin")
+    public ResponseEntity<?> registerAdmin(@RequestBody User user) {
+        userService.registerAdmin(user);
+        return new ResponseEntity<>("Admin registered successfully", HttpStatus.CREATED);
+    }
 }
