@@ -14,13 +14,13 @@ INSERT INTO users (username, email, password) VALUES
 INSERT INTO t_user_permissions (user_id, permissions_id)
 SELECT u.user_id, p.permission_id
 FROM users u, t_permission p
-WHERE u.username IN ('admin_journ', 'journalist1', 'journalist2')
-  AND p.t_name IN ('ROLE_JOURNALIST', 'ROLE_USER');
+WHERE u.username = 'admin'
+  AND p.t_name = 'ROLE_ADMIN';
 
 INSERT INTO t_user_permissions (user_id, permissions_id)
 SELECT u.user_id, p.permission_id
 FROM users u, t_permission p
-WHERE u.username IN ('simple_user', 'reader')
+WHERE u.username = 'reader'
   AND p.t_name = 'ROLE_USER';
 
 
