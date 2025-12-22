@@ -1,12 +1,8 @@
 package com.example.exam.service;
 import com.example.exam.dto.JournalistDto;
-import com.example.exam.dto.PostDto;
 import com.example.exam.entity.Journalist;
 import com.example.exam.mapper.JournalistMapper;
-import com.example.exam.mapper.PostMapper;
-import com.example.exam.entity.Post;
 import com.example.exam.repository.JournalistRepository;
-import com.example.exam.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
